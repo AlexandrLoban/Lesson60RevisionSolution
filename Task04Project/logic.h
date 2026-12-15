@@ -13,17 +13,5 @@
 // или любой matrix[i] == nullptr, функция возвращает 0.
 // Алгоритм: O(N * M) по времени и O(1) по дополнительной памяти;
 // исходная матрица не изменяется.
-//
-// Given a rectangular integer matrix of size N x M, where N >= 1 and M >= 1.
-// An element is extreme if it equals the global minimum or the global maximum
-// of the whole matrix. If all elements are equal, every element is extreme
-// (minimum and maximum coincide).
-// Compute the sum of all elements of the columns that contain at least one
-// extreme element. Each such column is included in the sum exactly once,
-// regardless of how many extreme elements it contains.
-// Invalid input: if matrix == nullptr, N <= 0, M <= 0, or any matrix[i] == nullptr,
-// return 0.
-// Algorithm: O(N * M) time and O(1) extra space;
-// the input matrix must not be modified.
 
 int sum_elements_of_columns_with_extreme_value(int** matrix, int n, int m);
