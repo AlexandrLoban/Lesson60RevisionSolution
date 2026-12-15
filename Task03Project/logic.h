@@ -13,14 +13,6 @@
 // любой matrix[i] == nullptr, N <= 1 или M <= 1, функция возвращает -1.
 // Алгоритм: O(N * M) по времени и O(1) по дополнительной памяти;
 // исходная матрица не изменяется.
-//
-// Given a rectangular integer matrix of size N x M, where N > 1 and M > 1.
-// Find the number of rows in which the number of positive elements
-// (elements greater than 0) is strictly greater than the number of all other
-// elements (negative and zero) taken together.
-// In other words, for a row of length M: positives > M - positives.
-// Invalid input: if matrix == nullptr, any matrix[i] == nullptr, N <= 1 or M <= 1,
-// return -1. Algorithm: O(N * M) time and O(1) extra space;
-// the input matrix must not be modified.
+
 
 int count_rows_with_more_positive_values(int** matrix, int n, int m);
