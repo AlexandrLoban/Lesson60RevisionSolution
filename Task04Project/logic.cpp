@@ -42,16 +42,16 @@ int sum_elements_of_columns_with_extreme_value(int** matrix, int n, int m) {
 
     for (int j = 0; j < m; j++) {
         int column_sum = 0;
-        bool has_extreme = false;
+        bool has_extrem = false;
 
         for (int i = 0; i < n; i++) {
             column_sum += matrix[i][j];
             if (matrix[i][j] == global_min or matrix[i][j] == global_max) {
-                has_extreme = true;
+                has_extrem = true;
             }
         }
 
-        if (has_extreme) {
+        if (has_extrem) {
             total_sum += column_sum;
         }
     }
