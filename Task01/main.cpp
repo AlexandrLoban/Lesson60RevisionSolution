@@ -21,6 +21,8 @@ int main() {
 
 	double avg = calculate_arithmetical_mean_of_nonzero_elements(matrix, n, m);
 
+	print("avg: " + to_string(avg));
+
 	for (int i = 0; i < n; i++) {
 		delete matrix[i];
 	}
