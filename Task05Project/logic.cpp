@@ -18,32 +18,53 @@
 // исходная матрица не изменяется.
 #include "logic.h"
 
+void get_last_local_minimum(int** matrix, int n, int m, int* ii, int* jj) {
+    if (ii == nullptr or jj == nullptr) {
+        return;
+    }
 
+    *ii = -1;
+    *jj = -1;
 
+    if (matrix == nullptr or n <= 1 or m <= 1) {
+        return;
+    }
 
-void get_last_local_minimum(int** matrix, int n, int m, int* i, int* j) {
-	int local_min = matrix[0][0];
+    for (int i = 0; i < n; i++) {
+        if (matrix[i] == nullptr) {
+            return;
+        }
+    }
 
-	for (int i = 0; i < n; i++) {
-		for (int q = 0; q < m; q++) {
-			if (i == 0) {
-				if (q != m) {
-					if (matrix[i + 1][q] < matrix[i][q] and
-						matrix[i + 1][q - 1] < matrix[i][q] and
-						matrix[i + 1][q + 1] < matrix[i][q]) {
-						local_min = matrix[i][q];
-					}
-				}
+    *ii = 0;
+    *jj = 0;
 
+    for (int i = 0; i < n; i++) {
+      for (int q = 0; q < m; q++) {
+            bool flag = true;
 
-			}
+       if (q > 0 and matrix[i][q - 1] <= matrix[i][q]) {
+             flag = false;
+         }
 
+       if (i > 0 and matrix[i - 1][q] <= matrix[i][q]) {
+             flag = false;
+         }
 
+       if (q + 1 < m and matrix[i][q + 1] <= matrix[i][q]) {
+             flag = false;
+         }
 
-		}
+       if (i + 1 < n and matrix[i + 1][q] <= matrix[i][q]) {
+             flag = false;
+         }
 
-
-
-	}
-
+       if (flag) {
+             *ii = i + 1;
+             *jj = q + 1;
+            }
+        }
+    }
 }
+
+
